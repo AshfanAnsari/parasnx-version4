@@ -2,3 +2,25 @@
 
 html,body,#root{max-width:100%;overflow-x:clip}body{position:relative}img,video{max-width:100%}
 .overflow-x-clip{overflow-x:clip}.max-w-full{max-width:100%}.w-\[78vw\]{width:78vw}@media(min-width:40rem){.sm\:w-\[42\%\]{width:42%}}@media(min-width:64rem){.lg\:w-\[31\.5\%\]{width:31.5%}}
+
+/* Curated slides: 1 big tile, then 2 tiles, repeating (side-scroll) */
+.curated-scroll{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.curated-scroll::-webkit-scrollbar{display:none}
+.curated-slide{flex:0 0 88%;scroll-snap-align:start;min-width:0}
+.curated-pair{display:grid;grid-template-columns:1fr;gap:16px}
+.curated-pair>button{min-width:0;height:100%}
+.curated-big img{height:300px;object-position:center 82%}
+.curated-pair img{aspect-ratio:auto;height:148px}
+.curated-explore{min-height:380px}
+@media(min-width:40rem){
+ .curated-slide{flex-basis:84%}
+ .curated-pair{grid-template-columns:1fr 1fr}
+ .curated-big img{height:340px}
+ .curated-pair img{height:340px}
+ .curated-explore{flex-basis:44%}
+}
+@media(min-width:64rem){
+ .curated-slide{flex-basis:78%}
+ .curated-big img{height:420px}
+ .curated-pair img{height:420px}
+}
