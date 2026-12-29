@@ -26,6 +26,13 @@
          original video colours to the bottom edge, clean seam, no colour cast */
       #top > div[class*="pointer-events-none"] { background: transparent !important; }
       #top h1, #top p, #top a { text-shadow: 0 1px 14px rgba(0,0,0,.45); }
+    
+      /* Tile fix: Orra phone tiles - small, rounded edges, 2 visible per row */
+      @media (max-width:767px){
+        section img{border-radius:14px}
+        #root section [class*="grid"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding-left:16px;padding-right:16px}
+        #root section [class*="grid"]>*>img,#root section [class*="grid"] img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px}
+      }
     </style>
   </head>
   <body class="bg-[#FFFFFF] text-[#1D2138] antialiased selection:bg-[#1D2138]/12 selection:text-[#1D2138]">
