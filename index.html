@@ -16,6 +16,13 @@
     />
     <script type="module" crossorigin src="./assets/index-BxRdpxUI.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-Cja6wIL5.css">
+    <style>
+      /* Hero focal point: faces sit near the top of the 16:9 film, so centre
+         crop on wide screens cut heads off. Bias the crop upward so the
+         subject sits lower in the frame. Scoped to the hero video only. */
+      @media (min-width: 768px) { #top { height: calc(100svh - 57px); max-height: none; } }
+      #top > video { object-position: center 12%; }
+    </style>
   </head>
   <body class="bg-[#FFFFFF] text-[#1D2138] antialiased selection:bg-[#1D2138]/12 selection:text-[#1D2138]">
     <div id="root"></div>
