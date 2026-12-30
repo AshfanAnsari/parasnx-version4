@@ -52,9 +52,60 @@
         #selection .curated-pair{display:grid!important;grid-template-rows:1fr 1fr!important;gap:16px!important}
         #selection .curated-pair img{height:148px!important;width:100%!important;aspect-ratio:auto!important;object-fit:cover!important}
       }
+    
+      /* 8 categories, Bridal-clean pattern: big | pair stacked | big, two rows desktop; phone side-scroll 1-2-1 */
+      @media (min-width:1024px){
+        #selection .curated-scroll.cat8{grid-template-rows:440px 440px!important}
+        #selection .curated-scroll.cat8>*{grid-column:auto!important;grid-row:auto!important}
+        #selection .curated-scroll.cat8>.curated-big{height:440px!important;min-height:440px!important}
+        #selection .curated-scroll.cat8>.curated-pair{display:grid!important;grid-template-rows:208px 208px!important;gap:24px!important;height:440px!important}
+        #selection .curated-scroll.cat8 .curated-big img{height:320px!important}
+        #selection .curated-scroll.cat8 .curated-pair img{height:112px!important}
+      }
+      @media (max-width:1023px){
+        #selection .curated-scroll.cat8 .curated-slide{height:520px!important;min-height:520px!important}
+        #selection .curated-scroll.cat8 .curated-big img{height:380px!important;width:100%!important;object-fit:cover!important}
+        #selection .curated-scroll.cat8 .curated-pair>button{min-height:0!important;height:252px!important}
+      }
     </style>
   </head>
   <body class="bg-[#FFFFFF] text-[#1D2138] antialiased selection:bg-[#1D2138]/12 selection:text-[#1D2138]">
     <div id="root"></div>
+  
+    <script>
+    (function(){
+      var cats=[
+        ["All Jewellery","Every Category","./images/pnx-promo-bridal.jpg","big"],
+        ["Bridal Sets","Wedding Edit","./images/pnx-reza-haram.jpg","pair"],
+        ["Necklaces & Harams","Temple & Jadau","./images/pnx-reza-choker.jpg","pair"],
+        ["Earrings & Jhumkas","Bell & Drop","./images/pnx-prod-temple-haram.jpg","big"],
+        ["Bangles & Hands","Kemp & Kada","./images/pnx-promo-bangles.jpg","big"],
+        ["Waist & Hair","Vaddanam & More","./images/pnx-prod-vaddanam.jpg","pair"],
+        ["Craft & Finish","1 Gram Gold","./images/pnx-tile-PNX.jpg","pair"],
+        ["Gifting & Groom","Festive Giving","./images/pnx-bv-gifts.jpg","big"]
+      ];
+      function tile(c){
+        return '<button type="button" data-cat="'+c[0]+'" class="group relative flex min-h-[380px] flex-col items-center justify-between overflow-hidden rounded-[12px] bg-[#142742] p-6 text-center transition-colors hover:bg-[#102036]">'
+          +'<img src="'+c[2]+'" alt="'+c[0]+'" class="h-[260px] w-full rounded-[8px] object-cover transition-transform duration-700 group-hover:scale-[1.03] sm:h-[320px]">'
+          +'<div class="mt-4"><p class="text-[11px] tracking-[0.14em] text-[#F0E6D8]/65 uppercase">'+c[1]+'</p>'
+          +'<p class="mt-1 text-[16px] font-medium text-[#FFFFFF]">'+c[0]+'</p>'
+          +'<p class="mt-0.5 text-[12px] tracking-[0.18em] text-[#DFC07F] uppercase">Explore</p></div></button>';
+      }
+      function build(){
+        var s=document.querySelector('#selection .curated-scroll');
+        if(!s||s.dataset.cat8) return;
+        var h=document.querySelector('#selection h2'); if(h) h.textContent='Shop by Category';
+        var p=document.querySelector('#selection h2 + p'); if(p) p.textContent='Eight categories of 1 gram gold, curated at Begum Bazar for every occasion.';
+        var out='',i=0;
+        while(i<cats.length){
+          if(cats[i][3]==='big'){ out+=tile(cats[i]).replace('class="group','class="curated-slide curated-big group'); i++; }
+          else { out+='<div class="curated-slide curated-pair">'+tile(cats[i])+tile(cats[i+1])+'</div>'; i+=2; }
+        }
+        s.innerHTML=out; s.classList.add('cat8'); s.dataset.cat8='1';
+        s.querySelectorAll('[data-cat]').forEach(function(b){ b.addEventListener('click',function(){ var t=document.getElementById('catalogue'); if(t) t.scrollIntoView({behavior:'smooth'}); }); });
+      }
+      new MutationObserver(build).observe(document.documentElement,{childList:true,subtree:true}); build();
+    })();
+    </script>
   </body>
 </html>
