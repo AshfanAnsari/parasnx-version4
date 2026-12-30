@@ -116,5 +116,29 @@
       new MutationObserver(build).observe(document.documentElement,{childList:true,subtree:true}); build();
     })();
     </script>
-  </body>
+  
+    <style>
+      /* HERO-COPY-BULGARI-2026-12-30: short stacked lines, 1 gram gold, not bridal-only */
+      #top h1{white-space:pre-line!important}
+      #top h1 + p{white-space:pre-line!important}
+      @media (max-width:767px){
+        #top h1{font-size:40px!important;line-height:1.05!important}
+        #top h1 + p{font-size:14px!important;line-height:1.55!important;max-width:320px!important}
+      }
+    </style>
+    <script>
+    (function(){
+      function fix(){
+        var h=document.querySelector('#top h1'); if(!h||h.dataset.bulgariCopy) return;
+        h.dataset.bulgariCopy='1';
+        h.textContent='1 Gram Gold,\nMade for Joy';
+        var p=document.querySelector('#top h1 + p');
+        if(p) p.textContent='Harams. Chokers. Bangles.\nFor weddings & every celebration.';
+        var b=h.parentElement.querySelector('button');
+        if(b) b.textContent='Discover the Collection';
+      }
+      new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true}); fix();
+    })();
+    </script>
+</body>
 </html>
