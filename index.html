@@ -53,19 +53,26 @@
         #selection .curated-pair img{height:148px!important;width:100%!important;aspect-ratio:auto!important;object-fit:cover!important}
       }
     
-      /* 8 categories, Bridal-clean pattern: big | pair stacked | big, two rows desktop; phone side-scroll 1-2-1 */
-      @media (min-width:1024px){
-        #selection .curated-scroll.cat8{grid-template-rows:440px 440px!important}
-        #selection .curated-scroll.cat8>*{grid-column:auto!important;grid-row:auto!important}
-        #selection .curated-scroll.cat8>.curated-big{height:440px!important;min-height:440px!important}
-        #selection .curated-scroll.cat8>.curated-pair{display:grid!important;grid-template-rows:208px 208px!important;gap:24px!important;height:440px!important}
-        #selection .curated-scroll.cat8 .curated-big img{height:320px!important}
-        #selection .curated-scroll.cat8 .curated-pair img{height:112px!important}
-      }
+      /* 8 categories SIDEWAYS single row scroll-controlled desktop+phone: 1 big, 2 stacked, repeat */
+      #selection .curated-scroll.cat8{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;gap:24px!important;grid-template-columns:none!important;grid-template-rows:none!important;padding-bottom:8px;scrollbar-width:none;cursor:grab}
+      #selection .curated-scroll.cat8::-webkit-scrollbar{display:none}
+      #selection .curated-scroll.cat8>.curated-slide{flex:0 0 420px!important;scroll-snap-align:start!important;height:480px!important;min-height:480px!important}
+      #selection .curated-scroll.cat8>.curated-pair{display:grid!important;grid-template-rows:228px 228px!important;gap:24px!important;flex-basis:320px!important}
+      #selection .curated-scroll.cat8 .curated-big{height:480px!important;min-height:480px!important;width:100%!important}
+      #selection .curated-scroll.cat8 .curated-big img{height:360px!important;width:100%!important;object-fit:cover!important}
+      #selection .curated-scroll.cat8 .curated-pair>button{height:228px!important;min-height:0!important;width:100%!important}
+      #selection .curated-scroll.cat8 .curated-pair img{height:128px!important;width:100%!important;aspect-ratio:auto!important;object-fit:cover!important}
+      .cat8-nav{display:flex;gap:10px;justify-content:flex-end;margin:0 0 14px}
+      .cat8-nav button{width:44px;height:44px;border-radius:999px;border:1px solid rgba(240,230,216,.35);color:#F0E6D8;background:transparent;font-size:20px;cursor:pointer}
+      .cat8-nav button:hover{background:rgba(240,230,216,.12)}
       @media (max-width:1023px){
-        #selection .curated-scroll.cat8 .curated-slide{height:520px!important;min-height:520px!important}
-        #selection .curated-scroll.cat8 .curated-big img{height:380px!important;width:100%!important;object-fit:cover!important}
-        #selection .curated-scroll.cat8 .curated-pair>button{min-height:0!important;height:252px!important}
+        #selection .curated-scroll.cat8{gap:16px!important}
+        #selection .curated-scroll.cat8>.curated-slide{flex:0 0 86%!important;height:520px!important;min-height:520px!important}
+        #selection .curated-scroll.cat8>.curated-pair{flex-basis:86%!important;grid-template-rows:252px 252px!important;gap:16px!important}
+        #selection .curated-scroll.cat8 .curated-big{height:520px!important;min-height:520px!important}
+        #selection .curated-scroll.cat8 .curated-big img{height:380px!important}
+        #selection .curated-scroll.cat8 .curated-pair>button{height:252px!important}
+        #selection .curated-scroll.cat8 .curated-pair img{height:148px!important}
       }
     </style>
   </head>
@@ -79,9 +86,9 @@
         ["Bridal Sets","Wedding Edit","./images/pnx-reza-haram.jpg","pair"],
         ["Necklaces & Harams","Temple & Jadau","./images/pnx-reza-choker.jpg","pair"],
         ["Earrings & Jhumkas","Bell & Drop","./images/pnx-prod-temple-haram.jpg","big"],
-        ["Bangles & Hands","Kemp & Kada","./images/pnx-promo-bangles.jpg","big"],
+        ["Bangles & Hands","Kemp & Kada","./images/pnx-promo-bangles.jpg","pair"],
         ["Waist & Hair","Vaddanam & More","./images/pnx-prod-vaddanam.jpg","pair"],
-        ["Craft & Finish","1 Gram Gold","./images/pnx-tile-PNX.jpg","pair"],
+        ["Craft & Finish","1 Gram Gold","./images/pnx-tile-PNX.jpg","big"],
         ["Gifting & Groom","Festive Giving","./images/pnx-bv-gifts.jpg","big"]
       ];
       function tile(c){
@@ -102,6 +109,8 @@
           else { out+='<div class="curated-slide curated-pair">'+tile(cats[i])+tile(cats[i+1])+'</div>'; i+=2; }
         }
         s.innerHTML=out; s.classList.add('cat8'); s.dataset.cat8='1';
+        if(!document.querySelector('.cat8-nav')){var nav=document.createElement('div');nav.className='cat8-nav';nav.innerHTML='<button type="button" aria-label="Scroll categories left">&#8592;</button><button type="button" aria-label="Scroll categories right">&#8594;</button>';s.parentNode.insertBefore(nav,s);nav.children[0].onclick=function(){s.scrollBy({left:-460,behavior:'smooth'})};nav.children[1].onclick=function(){s.scrollBy({left:460,behavior:'smooth'})};}
+        var down=false,sx=0,sl=0;s.addEventListener('pointerdown',function(e){down=true;sx=e.clientX;sl=s.scrollLeft});window.addEventListener('pointerup',function(){down=false});s.addEventListener('pointermove',function(e){if(down)s.scrollLeft=sl-(e.clientX-sx)});
         s.querySelectorAll('[data-cat]').forEach(function(b){ b.addEventListener('click',function(){ var t=document.getElementById('catalogue'); if(t) t.scrollIntoView({behavior:'smooth'}); }); });
       }
       new MutationObserver(build).observe(document.documentElement,{childList:true,subtree:true}); build();
