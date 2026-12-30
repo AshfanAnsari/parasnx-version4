@@ -102,7 +102,7 @@
         var s=document.querySelector('#selection .curated-scroll');
         if(!s||s.dataset.cat8) return;
         var h=document.querySelector('#selection h2'); if(h) h.textContent='Shop by Category';
-        var p=document.querySelector('#selection h2 + p'); if(p) p.textContent='Eight categories of 1 gram gold, curated at Begum Bazar for every occasion.';
+        var p=document.querySelector('#selection h2 + p'); if(p) p.remove(); /* NO-SUBHEADING-2026-12-30 */
         var out='',i=0;
         while(i<cats.length){
           if(cats[i][3]==='big'){ out+=tile(cats[i]).replace('class="group','class="curated-slide curated-big group'); i++; }
